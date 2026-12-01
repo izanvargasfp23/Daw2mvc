@@ -1,0 +1,74 @@
+.caja-panel {
+    background-color: #182430;
+    border: 1px solid #334155;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+.caja-login {
+    max-width: 450px;
+    margin: 40px auto;
+}
+
+.oculto {
+    display: none;
+}
+
+.boton-rojo {
+    background-color: #ff4655;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.boton-gris {
+    background-color: #475569;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.boton-verde {
+    background-color: #16a34a;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.boton-amarillo {
+    background-color: #ca8a04;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.tabla-admin {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabla-admin th,
+.tabla-admin td {
+    border: 1px solid #334155;
+    padding: 8px;
+    text-align: left;
+}
+
+.campo-panel {
+    background-color: #0f1923;
+    color: white;
+    border: 1px solid #475569;
+    padding: 6px;
+    border-radius: 4px;
+    width: 100%;
+}

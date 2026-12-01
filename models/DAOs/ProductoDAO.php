@@ -5,15 +5,16 @@ include_once("models/Producto.php");
 
 class ProductoDAO
 {
+    // solo saco los que estan activos y cuya categoria tambien este activa
     public static function getAll()
     {
         $con = DataBase::connect();
-        $stmt = $con->prepare("SELECT * FROM productos");
+        $stmt = $con->prepare("SELECT p.* FROM productos p INNER JOIN categorias c ON p.categoria_id = c.id WHERE p.activo = 1 AND c.activa = 1");
         $stmt->execute();
         $result = $stmt->get_result();
 
         $productos = [];
-        while ($producto = $result->/*cambiar a fetch_assoc para el servidor (JS) */ fetch_object("Producto")) {
+        while ($producto = $result->fetch_object("Producto")) {
             $productos[] = $producto;
         }
 
@@ -23,10 +24,11 @@ class ProductoDAO
         return $productos;
     }
 
+    // lo mismo pero filtrando por categoria
     public static function getByCategoria($categoria_id)
     {
         $con = DataBase::connect();
-        $stmt = $con->prepare("SELECT * FROM productos WHERE categoria_id = ?");
+        $stmt = $con->prepare("SELECT p.* FROM productos p INNER JOIN categorias c ON p.categoria_id = c.id WHERE p.categoria_id = ? AND p.activo = 1 AND c.activa = 1");
         $stmt->bind_param("i", $categoria_id);
         $stmt->execute();
         $result = $stmt->get_result();
@@ -42,10 +44,11 @@ class ProductoDAO
         return $productos;
     }
 
+    // Recoger producto por id (solo si tanto el plato como su categoria estan activos)
     public static function getById($id)
     {
         $con = DataBase::connect();
-        $stmt = $con->prepare("SELECT * FROM productos WHERE id = ?");
+        $stmt = $con->prepare("SELECT p.* FROM productos p INNER JOIN categorias c ON p.categoria_id = c.id WHERE p.id = ? AND p.activo = 1 AND c.activa = 1");
         $stmt->bind_param("i", $id);
         $stmt->execute();
         $result = $stmt->get_result();
@@ -58,6 +61,7 @@ class ProductoDAO
         return $producto ?: null;
     }
 
+    // Guardar producto nuevo
     public static function store($producto)
     {
         $con = DataBase::connect();
@@ -77,6 +81,7 @@ class ProductoDAO
         $con->close();
     }
 
+    // Borrar producto por id
     public static function destroy($id)
     {
         $con = DataBase::connect();

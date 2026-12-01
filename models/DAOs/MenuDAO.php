@@ -1,58 +1,49 @@
 <?php
-class MenuDAO {
-    public static function getAllWithPlatos() {
+include_once("config/dataBase.php");
+
+class MenuDAO
+{
+    // saca los menus activos y mete sus 4 platos dentro de cada menu
+    public static function getAllWithPlatos()
+    {
         $con = DataBase::connect();
-        $sql = "SELECT 
-                    m.id AS menu_id,
-                    m.nombre AS menu_nombre,
-                    m.descripcion AS menu_descripcion,
-                    m.precio AS menu_precio,
-                    m.imagen AS menu_imagen,
-                    mp.tipo_plato,
-                    p.nombre AS plato_nombre
+        $sql = "SELECT m.id, m.nombre, m.descripcion, m.precio, m.imagen, mp.tipo_plato, p.nombre AS plato_nombre, p.activo AS plato_activo
                 FROM menus m
                 LEFT JOIN menu_producto mp ON m.id = mp.menu_id
                 LEFT JOIN productos p ON mp.producto_id = p.id
                 WHERE m.activo = 1
                 ORDER BY m.id ASC";
-        
+
+        $res = $con->query($sql);
         $menus = [];
 
-        // Compatible con PDO y mysqli
-        if ($con instanceof PDO) {
-            $stmt = $con->query($sql);
-            $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        } else {
-            $result = $con->query($sql);
-            $rows = [];
-            while ($r = $result->fetch_assoc()) {
-                $rows[] = $r;
-            }
-        }
+        while ($fila = $res->fetch_assoc()) {
+            $id = $fila['id'];
 
-        foreach ($rows as $row) {
-            $id = $row['menu_id'];
+            // si el menu aun no esta en el array lo creo con los platos vacios
             if (!isset($menus[$id])) {
                 $menus[$id] = [
-                    'id'          => $row['menu_id'],
-                    'nombre'      => $row['menu_nombre'],
-                    'descripcion' => $row['menu_descripcion'],
-                    'precio'      => $row['menu_precio'],
-                    'imagen'      => $row['menu_imagen'],
-                    'platos'      => [
+                    'id' => $fila['id'],
+                    'nombre' => $fila['nombre'],
+                    'descripcion' => $fila['descripcion'],
+                    'precio' => $fila['precio'],
+                    'imagen' => $fila['imagen'],
+                    'platos' => [
                         'PRIMERO' => '-',
                         'SEGUNDO' => '-',
-                        'POSTRE'  => '-',
-                        'BEBIDA'  => '-'
+                        'POSTRE' => '-',
+                        'BEBIDA' => '-'
                     ]
                 ];
             }
-            if (!empty($row['tipo_plato']) && !empty($row['plato_nombre'])) {
-                $menus[$id]['platos'][$row['tipo_plato']] = $row['plato_nombre'];
+
+            // si tiene plato asignado y esta activo en la carta lo guardo en su hueco
+            if ($fila['tipo_plato'] != null && $fila['plato_activo'] == 1) {
+                $menus[$id]['platos'][$fila['tipo_plato']] = $fila['plato_nombre'];
             }
         }
 
+        $con->close();
         return $menus;
     }
 }
-?>
