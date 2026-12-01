@@ -53,6 +53,13 @@ if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['carrito'])) {
                                     Mi perfil
                                 </a>
                             </li>
+                            <?php if (isset($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] == 'admin') { ?>
+                                <li>
+                                    <a class="dropdown-item text-warning text-uppercase small" href="index.php?controller=admin&action=index">
+                                        Panel Admin
+                                    </a>
+                                </li>
+                            <?php } ?>
                             <li>
                                 <a class="dropdown-item text-danger text-uppercase small" href="index.php?controller=Usuario&action=logout">
                                     Cerrar sesión

@@ -1,58 +1,58 @@
 CHECKLIST PROYECTO 1: RESTAURANTE (APP WEB)
-Fecha límite GIT: 29/11/2026 | Presentaciones: 29/11 - 21/12/2026
-(Para marcar una tarea, cambia [ ] por [x])
+Fecha límite GIT + Memoria: 6/12/2026 | Presentaciones: 9/12 - 11/12/2026
+Viernes 4 Dic: Prueba de Validación 17:00h
 
 === 0. PREPARACIÓN INICIAL ===
-[ ] Elegir temática del restaurante
-[ ] Crear repositorio en GitHub y dar acceso a todos los profesores
-[ ] Añadir el enlace del repositorio a la documentación
-[ ] Configurar IDE con plugins y depurador PHP
+[X] Elegir temática del restaurante
+[X] Crear repositorio en GitHub y dar acceso a todos los profesores
+[X] Añadir el enlace del repositorio a la documentación
+[X] Configurar IDE con plugins y depurador PHP
 [ ] Instalar y configurar el entorno local (servidor web, PHP...)
-[ ] Crear la estructura de carpetas MVC explicada en clase
+[X] Crear la estructura de carpetas MVC explicada en clase
 
 === 1. DISEÑO ===
-[ ] Moodboard (color, forma, tipografía y composición)
-[ ] Prototipo de escritorio (1080px):
-    [ ] Home: header, 4 secciones (o banner + 3) y footer
-    [ ] Página de productos / carta
-    [ ] Página de detalle de producto (ingredientes añadibles)
-    [ ] Proceso de compra (carrito, precio e impuestos, finalizar)
-[ ] Home responsive para móvil (430x932)
-[ ] Principios de diseño (prototipo y web final):
-    [ ] Semejanza
-    [ ] Continuidad
-    [ ] Simetría
-    [ ] Proximidad
-    [ ] Contraste
-[ ] Uso correcto de imágenes y tipografía (prototipo y web final)
+[X] Moodboard (color, forma, tipografía y composición)
+[X] Prototipo de escritorio (1080px):
+    [X] Home: header, 4 secciones (o banner + 3) y footer
+    [X] Página de productos / carta
+    [X] Página de detalle de producto (ingredientes añadibles)
+    [X] Proceso de compra (carrito, precio e impuestos, finalizar)
+[X] Home responsive para móvil (430x932)
+[X] Principios de diseño (prototipo y web final):
+    [X] Semejanza
+    [X] Continuidad
+    [X] Simetría
+    [X] Proximidad
+    [X] Contraste
+[X] Uso correcto de imágenes y tipografía (prototipo y web final)
 
 === 2. BASE DE DATOS ===
-[ ] Diagrama entidad-relación
-[ ] Modelo relacional
-[ ] Crear la BBDD (usuarios, productos, ingredientes, pedidos, ofertas...)
-[ ] Desplegarla en un contenedor Docker
-[ ] Subir los scripts de la BBDD al repositorio
+[X] Diagrama entidad-relación
+[X] Modelo relacional
+[X] Crear la BBDD (usuarios, productos, ingredientes, pedidos, ofertas...)
+[X] Desplegarla en un contenedor Docker
+[X] Subir los scripts de la BBDD al repositorio
 
 === 3. PARTE DE USUARIO (PHP, HTML, CSS + Bootstrap) ===
-[ ] Registro de usuarios
-[ ] Inicio de sesión con sesiones PHP
-[ ] Cierre de sesión
-[ ] Navegación (home, carta, detalle, carrito)
-[ ] Listado y selección de productos
-[ ] Carrito: consultar, modificar y eliminar productos
-[ ] Añadir/eliminar ingredientes de un producto
-[ ] Recalcular el precio según los ingredientes
-[ ] Ofertas diseñadas individualmente y añadibles al carrito
-[ ] Finalizar compra solo con sesión iniciada
-[ ] Confirmar y guardar el pedido
-[ ] Consultar el último pedido al volver a entrar
-[ ] Panel de usuario: modificar datos y ver pedidos realizados
+[X] Registro de usuarios
+[X] Inicio de sesión con sesiones PHP
+[X] Cierre de sesión
+[X] Navegación (home, carta, detalle, carrito)
+[X] Listado y selección de productos
+[X] Carrito: consultar, modificar y eliminar productos
+[X] Añadir/eliminar ingredientes de un producto
+[X] Recalcular el precio según los ingredientes
+[X] Ofertas diseñadas individualmente y añadibles al carrito
+[X] Finalizar compra solo con sesión iniciada
+[X] Confirmar y guardar el pedido
+[X] Consultar el último pedido al volver a entrar
+[X] Panel de usuario: modificar datos y ver pedidos realizados
 
 === 4. ARQUITECTURA Y CALIDAD DEL CÓDIGO ===
-[ ] Patrón MVC bien aplicado
-[ ] POO: clases, polimorfismo y clases estáticas
-[ ] Buena integración PHP-HTML
-[ ] Código comentado, legible y optimizado
+[X] Patrón MVC bien aplicado
+[X] POO: clases, polimorfismo y clases estáticas
+[X] Buena integración PHP-HTML
+[X] Código comentado, legible y optimizado
 
 === 5. API EN PHP ===
 [ ] Crear los endpoints de la API
@@ -87,15 +87,15 @@ Requisitos técnicos obligatorios:
 [ ] Dominio público
 
 === 8. USO DE GITHUB ===
-[ ] No trabajar directamente en main
-[ ] Ramas por funcionalidad, tarea o corrección
-[ ] Fusionar con main todos los push
-[ ] Correcciones completas que aborden todos los problemas
-[ ] Subir todo: memoria, código, BBDD...
+[X] No trabajar directamente en main
+[X] Ramas por funcionalidad, tarea o corrección
+[X] Fusionar con main todos los push
+[X] Correcciones completas que aborden todos los problemas
+[X] Subir todo: memoria, código, BBDD...
 
 === 9. DOCUMENTACIÓN (MEMORIA FINAL) ===
-[ ] Título
-[ ] Índice
+[X] Título
+[X] Índice
 [ ] Diagrama de clases y explicación de su interacción (MVC)
 [ ] Diagrama entidad-relación y modelo relacional
 [ ] Moodboard y prototipos
