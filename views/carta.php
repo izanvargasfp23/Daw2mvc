@@ -13,7 +13,7 @@
     </div>
 
     <!-- ENTRANTES -->
-    <h1 class="titulo-seccion-principal">ENTRANTES</h1>
+    <h1 class="titulo-seccion">ENTRANTES</h1>
     <div class="row g-4 mb-5">
         <?php foreach ($productos as$producto): ?>
             <?php if ($producto->getCategoriaId() == 1): ?>
