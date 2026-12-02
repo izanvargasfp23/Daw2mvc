@@ -18,7 +18,11 @@ class DataBase
         $con = new mysqli($host, $user, $pass, $db, $port);
 
         if ($con->connect_error) {
-            die("ERROR!!: No te puedes conectar: " . $con->connect_error);
+            if (function_exists('showError')) {
+                showError(500, "No se ha podido conectar con la base de datos.");
+            } else {
+                die("Error de conexión con la base de datos.");
+            }
         }
 
         $con->set_charset("utf8mb4");

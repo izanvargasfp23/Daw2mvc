@@ -54,6 +54,8 @@ class CarritoController
                         'ingredientes' => []
                     ];
                 }
+            } else {
+                showError(404, "El menú seleccionado no existe.");
             }
 
             $this->guardarCarritoEnUsuario();
@@ -103,6 +105,8 @@ class CarritoController
                         ];
                     }
                 }
+            } else {
+                showError(404, "El producto que intentas añadir no existe.");
             }
         }
 

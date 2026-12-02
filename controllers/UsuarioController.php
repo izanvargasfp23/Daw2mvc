@@ -197,17 +197,19 @@ class UsuarioController
             exit();
         }
 
-        if (isset($_GET['id'])) {
-            $ofertaId = intval($_GET['id']);
-            $idUser = $_SESSION['usuario_id'];
+        if (!isset($_GET['id'])) {
+            showError(400, "Falta el identificador de la oferta a canjear.");
+        }
 
-            $ok = UsuarioDAO::canjearOferta($idUser, $ofertaId);
+        $ofertaId = intval($_GET['id']);
+        $idUser = $_SESSION['usuario_id'];
 
-            if ($ok) {
-                $_SESSION['mensaje_canje'] = "¡Oferta canjeada! Ya tienes tu código listo para usar en el carrito.";
-            } else {
-                $_SESSION['mensaje_canje'] = "No tienes suficientes puntos VP para canjear esta oferta.";
-            }
+        $ok = UsuarioDAO::canjearOferta($idUser, $ofertaId);
+
+        if ($ok) {
+            $_SESSION['mensaje_canje'] = "¡Oferta canjeada! Ya tienes tu código listo para usar en el carrito.";
+        } else {
+            $_SESSION['mensaje_canje'] = "No tienes suficientes puntos VP para canjear esta oferta.";
         }
 
         header("Location: index.php?controller=Usuario&action=perfil");
@@ -222,35 +224,37 @@ class UsuarioController
             exit();
         }
 
-        if ($_POST) {
-            $idUser = $_SESSION['usuario_id'];
-            $nombre = trim($_POST['nombre']);
-            $email = trim($_POST['email']);
-            $telefono = trim($_POST['telefono']);
-            $password = $_POST['password'];
-
-            // partimos la direccion por las comas: primero calle, luego cp, y por ultimo ciudad
-            $direccionCompleta = trim($_POST['direccion_completa']);
-            //(Ayuda de IA)
-            $partes = explode(",", $direccionCompleta);
-
-            $direccion = trim($partes[0]);
-            $cp = "";
-            $ciudad = "";
-
-            if (isset($partes[1])) {
-                $cp = trim($partes[1]);
-            }
-            if (isset($partes[2])) {
-                $ciudad = trim($partes[2]);
-            }
-
-            UsuarioDAO::actualizarPerfil($idUser, $nombre, $email, $telefono, $direccion, $cp, $ciudad, $password);
-
-            $_SESSION['usuario_nombre'] = $nombre;
-            $_SESSION['usuario_email'] = $email;
-            $_SESSION['mensaje_canje'] = "Datos guardados correctamente.";
+        if (!$_POST) {
+            showError(400, "Acceso no válido al guardado de perfil.");
         }
+
+        $idUser = $_SESSION['usuario_id'];
+        $nombre = trim($_POST['nombre']);
+        $email = trim($_POST['email']);
+        $telefono = trim($_POST['telefono']);
+        $password = $_POST['password'];
+
+        // partimos la direccion por las comas: primero calle, luego cp, y por ultimo ciudad
+        $direccionCompleta = trim($_POST['direccion_completa']);
+        //(Ayuda de IA)
+        $partes = explode(",", $direccionCompleta);
+
+        $direccion = trim($partes[0]);
+        $cp = "";
+        $ciudad = "";
+
+        if (isset($partes[1])) {
+            $cp = trim($partes[1]);
+        }
+        if (isset($partes[2])) {
+            $ciudad = trim($partes[2]);
+        }
+
+        UsuarioDAO::actualizarPerfil($idUser, $nombre, $email, $telefono, $direccion, $cp, $ciudad, $password);
+
+        $_SESSION['usuario_nombre'] = $nombre;
+        $_SESSION['usuario_email'] = $email;
+        $_SESSION['mensaje_canje'] = "Datos guardados correctamente.";
 
         header("Location: index.php?controller=Usuario&action=perfil");
         exit();
