@@ -183,6 +183,10 @@ class PedidoController
     // enseña la pantalla de pedido confirmado
     public function completado()
     {
+        if (!isset($_SESSION['ultimo_pedido_id'])) {
+            showError(403, "No hay ningún pedido reciente para mostrar.");
+        }
+
         $view = "views/pedido_completado.php";
         include_once("views/main.php");
     }

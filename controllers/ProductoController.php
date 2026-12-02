@@ -44,6 +44,11 @@ class ProductoController
 
         // Obtenemos el producto, sus ingredientes y alérgenos directamente
         $producto = ProductoDAO::getById($id);
+
+        if (!$producto) {
+            showError(404, "El plato que buscas no existe.");
+        }
+
         $ingredientes = IngredienteDAO::getByProductoId($id);
         $alergenos = AlergenoDAO::getByProductoId($id);
 
@@ -182,24 +187,4 @@ class ProductoController
         $view = "views/detalle.php";
         include_once("views/main.php");
     }
-
-    // public function api()
-    // {
-    //     $metodo = $_SERVER['REQUEST_METHOD'];
-    //     if($metodo == "GET"){
-    //         if($_GET['function'] == "todos"){
-    //             $productos = ProductoDAO::getAll();
-    //             json_encode($productos);
-    //         }else if($metodo == "DELETE"){
-    //             $datos = json_decode(file_get_contents('php://input), true);
-    //             ProductoDAO::destroy($datos["id"]); 
-    //             http_response_code(200);
-    //             echo json_encode("Eliminado");
-    //         }
-
-    //     }else if($metodo == "POST"){
-
-    //     }
-
-    // }
 }
