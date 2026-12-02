@@ -55,30 +55,30 @@ Viernes 4 Dic: Prueba de Validación 17:00h
 [X] Código comentado, legible y optimizado
 
 === 5. API EN PHP ===
-[ ] Crear los endpoints de la API
-[ ] Endpoint de login del administrador
-[ ] Endpoints de productos (listar, modificar, ordenar, filtrar)
-[ ] Endpoints de pedidos (listar, modificar, añadir/eliminar productos, precio final)
-[ ] Endpoint de usuarios y su historial de pedidos
+[X] Crear los endpoints de la API
+[X] Endpoint de login del administrador
+[X] Endpoints de productos (listar, modificar, ordenar, filtrar)
+[X] Endpoints de pedidos (listar, modificar, añadir/eliminar productos, precio final)
+[X] Endpoint de usuarios y su historial de pedidos
 
 === 6. PANEL DE ADMINISTRACIÓN (HTML, CSS, JS) ===
-[ ] Rol de Administrador
-[ ] Login mediante la API con sesión en localStorage/sessionStorage
-[ ] Listar, modificar y ordenar productos y pedidos (asíncrono)
-[ ] Añadir/eliminar productos de un pedido y modificar precio final
-[ ] Filtrar por nombre, ID, precio, etc.
-[ ] Listar usuarios y ver su historial de pedidos
-[ ] Cambio de vistas sin recargar la página
+[X] Rol de Administrador
+[X] Login mediante la API con sesión en localStorage/sessionStorage
+[X] Listar, modificar y ordenar productos y pedidos (asíncrono)
+[X] Añadir/eliminar productos de un pedido y modificar precio final
+[X] Filtrar por nombre, ID, precio, etc.
+[X] Listar usuarios y ver su historial de pedidos
+[X] Cambio de vistas sin recargar la página
 
 Requisitos técnicos obligatorios:
-[ ] DOM: obtener, crear y modificar elementos
-[ ] Eventos (clics, formularios, escritura)
+[X] DOM: obtener, crear y modificar elementos
+[X] Eventos (clics, formularios, escritura)
 [ ] Funciones de orden superior (map, filter, reduce)
-[ ] Clases y objetos (mínimo 2 clases)
-[ ] Clase específica para gestionar las vistas
-[ ] Storage: sesión + segundo uso justificado
-[ ] Peticiones asíncronas con fetch o axios
-[ ] Comunicación solo mediante la API en PHP
+[X] Clases y objetos (mínimo 2 clases)
+[X] Clase específica para gestionar las vistas
+[X] Storage: sesión + segundo uso justificado
+[X] Peticiones asíncronas con fetch o axios
+[X] Comunicación solo mediante la API en PHP
 [ ] (Opcional) Funcionalidades adicionales
 
 === 7. SERVICIOS WEB Y DESPLIEGUE ===
