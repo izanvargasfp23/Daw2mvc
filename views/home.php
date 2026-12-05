@@ -1,23 +1,22 @@
-<!-- 1. HERO BANNER PRINCIPAL -->
+<!-- banner principal -->
 <section class="w-100 p-0 m-0">
     <img src="img/webp/BannerHome.webp" alt="Valorant Eats Banner" class="img-fluid w-100 d-block" style="max-height: 480px; object-fit: cover;">
 </section>
 
-<!-- 2. SECCIÓN: SOMOS VALORANT EATS -->
+<!-- seccion somos valorant eats -->
 <section class="py-5 bg-white">
-    <div class="container container-carta py-2 py-md-4">
+    <div class="container contenedor-carta py-2 py-md-4">
         <div class="row align-items-center g-4 g-md-5">
-            <!-- Columna Texto -->
             <div class="col-12 col-md-6">
-                <h1 class="titulo-valorant-home text-uppercase mb-3 text-dark">
+                <h1 class="titulo-home text-uppercase mb-3 text-dark">
                     SOMOS<br>VALORANT EATS
                 </h1>
                 
-                <h3 class="subtitulo-valorant-home text-uppercase mb-3 text-muted">
+                <h3 class="subtitulo-home text-uppercase mb-3 text-muted">
                     DESAFIAR EL PALADAR
                 </h3>
                 
-                <p class="texto-valorant-home text-dark mb-4">
+                <p class="texto-home text-dark mb-4">
                     Demostrad vuestro estilo y pasión gastronómica en un escenario culinario sin precedentes. 
                     Disfruta de recetas tradicionales italianas perfeccionadas mediante un manejo de ingredientes 
                     frescos y habilidades de cocina táctica. Y, con un solo bocado por plato, tendrás ese saborear 
@@ -30,7 +29,6 @@
                 </a>
             </div>
 
-            <!-- Columna Imagen Local -->
             <div class="col-12 col-md-6 text-center">
                 <img src="img/webp/Restaurante.webp" alt="Fachada Valorant Eats" class="img-fluid rounded shadow-sm w-100" style="max-height: 420px; object-fit: cover;">
             </div>
@@ -38,26 +36,24 @@
     </div>
 </section>
 
-<!-- 3. SECCIÓN: NUESTROS MENÚS (BLOQUE CORAL #FF424E ALARGADO) -->
+<!-- seccion nuestros menus -->
 <section class="seccion-menus-home text-white">
-    <div class="container container-carta">
+    <div class="container contenedor-carta">
         <div class="row align-items-center g-4 g-md-5">
-            <!-- Columna Imagen Menús -->
             <div class="col-12 col-md-6 text-center">
                 <img src="img/webp/Menus.webp" alt="Nuestros Menús" class="img-fluid rounded shadow-sm w-100" style="max-height: 420px; object-fit: cover;">
             </div>
 
-            <!-- Columna Texto y Botón -->
             <div class="col-12 col-md-6">
-                <h1 class="titulo-valorant-home text-uppercase mb-3 text-white">
+                <h1 class="titulo-home text-uppercase mb-3 text-white">
                     NUESTROS MENÚS
                 </h1>
                 
-                <h3 class="subtitulo-valorant-home text-uppercase mb-3">
+                <h3 class="subtitulo-home text-uppercase mb-3">
                     LA CREATIVIDAD ES EL INGREDIENTE MÁS PODEROSO
                 </h3>
                 
-                <p class="texto-valorant-home-white mb-4">
+                <p class="texto-home mb-4">
                     Aparte de los ingredientes y la tradición, tendréis una carta con especialidades únicas,
                     elaboradas a la perfección para que os brinden la oportunidad de explorar el auténtico
                     sabor italiano táctico. No hay dos recetas iguales, del mismo modo que no hay dos
@@ -72,15 +68,15 @@
     </div>
 </section>
 
-<!-- 4. SECCIÓN: NUESTROS CHEFS -->
+<!-- seccion nuestros chefs -->
 <section id="chefs" class="py-5 bg-white">
-    <div class="container container-carta py-2 py-md-4">
-        <h1 class="titulo-valorant-home text-uppercase mb-4 text-dark">
+    <div class="container contenedor-carta py-2 py-md-4">
+        <h1 class="titulo-home text-uppercase mb-4 text-dark">
             NUESTROS CHEFS
         </h1>
 
         <div class="row g-4">
-            <!-- Chef 1 -->
+            <!-- chef 1 -->
             <div class="col-12 col-md-4">
                 <div class="card h-100 border-0 bg-transparent">
                     <img src="img/webp/sovaChef.webp" class="card-img-top rounded-1 w-100" alt="Chef Sova" style="height: 250px; object-fit: cover;">
@@ -94,7 +90,7 @@
                 </div>
             </div>
 
-            <!-- Chef 2 -->
+            <!-- chef 2 -->
             <div class="col-12 col-md-4">
                 <div class="card h-100 border-0 bg-transparent">
                     <img src="img/webp/phoenixChef.webp" class="card-img-top rounded-1 w-100" alt="Chef Phoenix" style="height: 250px; object-fit: cover;">
@@ -108,7 +104,7 @@
                 </div>
             </div>
 
-            <!-- Chef 3 -->
+            <!-- chef 3 -->
             <div class="col-12 col-md-4">
                 <div class="card h-100 border-0 bg-transparent">
                     <img src="img/webp/sageChef.webp" class="card-img-top rounded-1 w-100" alt="Chef Sage" style="height: 250px; object-fit: cover;">

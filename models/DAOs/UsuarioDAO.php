@@ -3,7 +3,7 @@ include_once("config/dataBase.php");
 
 class UsuarioDAO
 {
-    // busca un usuario por su email para comprobar si existe al hacer login o registro
+    // busco el usuario por email para el login y el registro
     public static function buscarPorEmail($email)
     {
         $con = DataBase::connect();
@@ -20,7 +20,7 @@ class UsuarioDAO
         return $usuario;
     }
 
-    // registra un usuario nuevo solo con lo basico
+    // creo la cuenta nueva con rol cliente por defecto
     public static function registrar($nombre, $email, $password)
     {
         $con = DataBase::connect();
@@ -37,7 +37,7 @@ class UsuarioDAO
         return $ok;
     }
 
-    // guarda la calle, cp, ciudad y el telefono cuando el usuario hace un pedido
+    // actualizo los datos de direccion cuando hace un pedido
     public static function actualizarDatosEnvio($usuarioId, $telefono, $direccion, $cp, $ciudad)
     {
         $con = DataBase::connect();
@@ -51,7 +51,7 @@ class UsuarioDAO
         return $ok;
     }
 
-    // saca todas las ofertas activas que se pueden canjear con VP
+    // saco las ofertas activas ordenadas por los puntos que cuestan
     public static function obtenerOfertasDisponibles()
     {
         $con = DataBase::connect();
@@ -67,7 +67,7 @@ class UsuarioDAO
         return $ofertas;
     }
 
-    // saca las ofertas que este usuario ha canjeado y TODAVIA NO ha gastado
+    // saco las ofertas que ya tiene canjeadas este usuario y aun no ha gastado
     public static function obtenerOfertasCanjeadas($usuarioId)
     {
         $con = DataBase::connect();
@@ -87,19 +87,19 @@ class UsuarioDAO
         return $canjeadas;
     }
 
-    // resta los puntos VP al usuario y le desbloquea la oferta
+    // compruebo si le llegan los puntos, se los resto y le guardo la oferta
     public static function canjearOferta($usuarioId, $ofertaId)
     {
         $con = DataBase::connect();
 
-        // 1. miramos cuantos puntos tiene el usuario
+        // miro cuantos puntos tiene
         $stmtUser = $con->prepare("SELECT puntos FROM usuarios WHERE id = ?");
         $stmtUser->bind_param("i", $usuarioId);
         $stmtUser->execute();
         $resUser = $stmtUser->get_result()->fetch_assoc();
         $stmtUser->close();
 
-        // 2. miramos cuanto cuesta la oferta
+        // miro cuanto vale la oferta
         $stmtOf = $con->prepare("SELECT puntos_coste FROM ofertas WHERE id = ? AND activa = 1");
         $stmtOf->bind_param("i", $ofertaId);
         $stmtOf->execute();
@@ -114,19 +114,18 @@ class UsuarioDAO
         $puntosActuales = intval($resUser['puntos']);
         $coste = intval($resOf['puntos_coste']);
 
-        // si no tiene puntos suficientes, salimos sin hacer nada
         if ($puntosActuales < $coste) {
             $con->close();
             return false;
         }
 
-        // 3. restamos los puntos al usuario
+        // le quito los puntos
         $stmtResta = $con->prepare("UPDATE usuarios SET puntos = puntos - ? WHERE id = ?");
         $stmtResta->bind_param("ii", $coste, $usuarioId);
         $stmtResta->execute();
         $stmtResta->close();
 
-        // 4. guardamos el canje en la tabla intermedia
+        // le asigno la oferta en la tabla usuario_ofertas
         $stmtGuarda = $con->prepare("INSERT INTO usuario_ofertas (usuario_id, oferta_id) VALUES (?, ?)");
         $stmtGuarda->bind_param("ii", $usuarioId, $ofertaId);
         $stmtGuarda->execute();
@@ -136,7 +135,7 @@ class UsuarioDAO
         return true;
     }
 
-    // actualiza los datos del perfil desde el expediente del agente
+    // guardo los cambios del perfil (si no mete contraseña nueva dejo la que tenia)
     public static function actualizarPerfil($usuarioId, $nombre, $email, $telefono, $direccion, $cp, $ciudad, $password)
     {
         $con = DataBase::connect();
@@ -157,7 +156,7 @@ class UsuarioDAO
         return $ok;
     }
 
-    // suma los puntos VP ganados al usuario cuando hace un pedido
+    // sumo los VPoints que ha ganado al terminar el pedido
     public static function sumarPuntos($usuarioId, $puntos)
     {
         $con = DataBase::connect();

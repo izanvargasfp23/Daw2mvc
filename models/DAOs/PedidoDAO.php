@@ -3,24 +3,7 @@ include_once("config/dataBase.php");
 
 class PedidoDAO
 {
-    // busca si el codigo de descuento existe y esta activo
-    public static function buscarCupon($codigo)
-    {
-        $con = DataBase::connect();
-        $stmt = $con->prepare("SELECT * FROM ofertas WHERE codigo = ? AND activa = 1");
-        $stmt->bind_param("s", $codigo);
-        $stmt->execute();
-        $result = $stmt->get_result();
-
-        $oferta = $result->fetch_assoc();
-
-        $stmt->close();
-        $con->close();
-
-        return $oferta;
-    }
-
-    // comprueba si este usuario tiene el cupon canjeado y todavia sin gastar
+    // comprueba si el usuario tiene ese cupon canjeado y sin gastar
     public static function buscarCuponUsuario($usuarioId, $codigo)
     {
         $con = DataBase::connect();
@@ -37,7 +20,7 @@ class PedidoDAO
         return $oferta;
     }
 
-    // marca el cupon canjeado como gastado para que desaparezca del perfil
+    // marco el cupon como usado para que desaparezca del perfil
     public static function marcarCuponUsado($canjeId)
     {
         $con = DataBase::connect();
@@ -49,12 +32,11 @@ class PedidoDAO
         $con->close();
     }
 
-    // guarda el pedido completo en las 3 tablas
+    // guardo el pedido entero en pedidos, pedido_detalle y pedido_detalle_ingrediente
     public static function guardarPedido($usuarioId, $subtotal, $descuento, $total, $metodoPago, $carrito)
     {
         $con = DataBase::connect();
 
-        // 1. guardamos la cabecera del pedido
         $estado = "confirmado";
         $estadoPago = "pagado";
 
@@ -62,23 +44,21 @@ class PedidoDAO
         $stmt->bind_param("isdddss", $usuarioId, $estado, $subtotal, $descuento, $total, $metodoPago, $estadoPago);
         $stmt->execute();
 
-        // cogemos el id del pedido que se acaba de crear
         $pedidoId = $con->insert_id;
         $stmt->close();
 
-        // 2. recorremos el carrito para guardar cada plato o menu
+        // recorro el carrito para guardar cada linea del pedido
         foreach ($carrito as $item) {
             $nombreProd = $item['nombre'];
             $precioUnit = $item['precio'];
             $cantidad = $item['cantidad'];
             $subtotalLinea = $precioUnit * $cantidad;
 
-            // si es un menu, producto_id va vacio (NULL)
+            // si es menu no tiene producto_id asi que va NULL
             if (isset($item['tipo']) && $item['tipo'] == 'menu') {
                 $stmtDet = $con->prepare("INSERT INTO pedido_detalle (pedido_id, producto_id, nombre_producto, precio_unitario, cantidad, subtotal) VALUES (?, NULL, ?, ?, ?, ?)");
                 $stmtDet->bind_param("isdid", $pedidoId, $nombreProd, $precioUnit, $cantidad, $subtotalLinea);
             } else {
-                // si es un plato suelto, guardamos su producto_id
                 $prodId = $item['id'];
                 $stmtDet = $con->prepare("INSERT INTO pedido_detalle (pedido_id, producto_id, nombre_producto, precio_unitario, cantidad, subtotal) VALUES (?, ?, ?, ?, ?, ?)");
                 $stmtDet->bind_param("iisdid", $pedidoId, $prodId, $nombreProd, $precioUnit, $cantidad, $subtotalLinea);
@@ -88,7 +68,7 @@ class PedidoDAO
             $detalleId = $con->insert_id;
             $stmtDet->close();
 
-            // 3. si ese plato llevaba ingredientes personalizados, los guardamos
+            // si el plato tenia ingredientes los guardo en su tabla
             if (!empty($item['ingredientes'])) {
                 foreach ($item['ingredientes'] as $ing) {
                     $nombreIng = $ing['nombre'];
@@ -127,7 +107,7 @@ class PedidoDAO
         return $pedidoId;
     }
 
-    // saca todos los pedidos de un usuario para enseñarlos en su perfil
+    // saco los pedidos de un usuario para enseñarlos en su perfil
     public static function obtenerPedidosPorUsuario($usuarioId)
     {
         $con = DataBase::connect();

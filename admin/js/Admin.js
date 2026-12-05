@@ -900,7 +900,7 @@ class Usuarios {
         document.getElementById('usuEmail').value = u.email || '';
         document.getElementById('usuTelefono').value = u.telefono || '';
         document.getElementById('usuPuntos').value = u.puntos || 0;
-        document.getElementById('usuRol').value = u.rol || 'usuario';
+        document.getElementById('usuRol').value = u.rol || 'cliente';
         document.getElementById('usuDireccion').value = u.direccion || '';
         document.getElementById('usuCp').value = u.cp || '';
         document.getElementById('usuCiudad').value = u.ciudad || '';

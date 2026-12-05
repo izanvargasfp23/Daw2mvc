@@ -1,4 +1,4 @@
-<div class="container container-carta py-4">
+<div class="container contenedor-carta py-4">
 
     <!-- enlace para volver a la carta -->
     <div class="mb-4">
@@ -30,7 +30,7 @@
                 <?php if ($producto->getDescripcion() != ""): ?>
                     <div class="p-3 mb-4" style="background-color: #111923; border: 1px solid #242e3d; border-radius: 4px;">
                         <span class="d-block mb-1 text-danger fw-bold" style="font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 1px;">
-                            // DESCRIPCIÓN
+                            DESCRIPCIÓN
                         </span>
                         <p class="text-white-50 mb-0 fs-6">
                             <?= $producto->getDescripcion() ?>
@@ -39,11 +39,11 @@
                 <?php endif; ?>
 
                 <!-- botones para elegir cantidad y añadir al carrito -->
-                <div class="d-flex align-items-center gap-3">
+                <div id="cantidad" class="d-flex align-items-center gap-3">
                     <div class="d-inline-flex align-items-center bg-dark border border-secondary">
-                        <button type="submit" name="restar_prod" class="btn text-white fw-bold px-3 fs-5">-</button>
+                        <button type="submit" name="restar_prod" formaction="index.php?controller=Producto&action=detalle&id=<?= $producto->getId() ?>#cantidad" class="btn text-white fw-bold px-3 fs-5">-</button>
                         <input type="number" name="cantidad" value="<?= $cantidadActual ?>" min="1" class="text-center border-0 bg-transparent text-white fw-bold" style="width: 40px;" readonly>
-                        <button type="submit" name="sumar_prod" class="btn text-white fw-bold px-3 fs-5">+</button>
+                        <button type="submit" name="sumar_prod" formaction="index.php?controller=Producto&action=detalle&id=<?= $producto->getId() ?>#cantidad" class="btn text-white fw-bold px-3 fs-5">+</button>
                     </div>
                     
                     <div class="flex-grow-1">
@@ -59,7 +59,7 @@
             <div class="col-12 col-lg-6">
                 
                 <span class="d-block mb-1 text-danger fw-bold" style="font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 1px;">
-                    // DETALLE DE PRODUCTO
+                    DETALLE DE PRODUCTO
                 </span>
                 
                 <h1 class="text-white mb-2" style="font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; line-height: 1;">
@@ -99,7 +99,7 @@
                 <?php if (!empty($alergenos)): ?>
                     <div class="mb-4">
                         <span class="d-block mb-2 text-danger fw-bold" style="font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 1px;">
-                            // INFORMACIÓN DE ALÉRGENOS
+                            INFORMACIÓN DE ALÉRGENOS
                         </span>
                         <div class="d-flex flex-wrap gap-2 align-items-center">
                             <?php foreach ($alergenos as $alergeno): ?>
@@ -116,7 +116,7 @@
                 <?php endif; ?>
 
                 <!-- caja con todos los ingredientes y sus botones de sumar y restar -->
-                <div class="p-4" style="background-color: #111923; border: 1px solid #242e3d; border-radius: 4px;">
+                <div id="ingredientes" class="p-4" style="background-color: #111923; border: 1px solid #242e3d; border-radius: 4px;">
                     <h3 class="text-white mb-3" style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 1px;">
                         INGREDIENTES
                     </h3>
@@ -125,8 +125,15 @@
                         <?php if (!empty($ingredientes)): ?>
                             <?php foreach ($ingredientes as $i => $ing): ?>
                                 <?php 
-                                    $precioExtra = isset($ing['precio_extra']) ? floatval($ing['precio_extra']) : 0;
-                                    $cantBase = isset($ing['cantidad_base']) ? intval($ing['cantidad_base']) : intval($ing['cantidad']);
+                                    $precioExtra = 0;
+                                    if (isset($ing['precio_extra'])) {
+                                        $precioExtra = floatval($ing['precio_extra']);
+                                    }
+
+                                    $cantBase = intval($ing['cantidad']);
+                                    if (isset($ing['cantidad_base'])) {
+                                        $cantBase = intval($ing['cantidad_base']);
+                                    }
                                 ?>
                                 <div class="d-flex align-items-center justify-content-between py-2 border-bottom border-secondary border-opacity-25">
                                     <div>
@@ -147,9 +154,9 @@
                                     
                                     <!-- botones para subir o bajar la cantidad de este ingrediente -->
                                     <div class="d-inline-flex align-items-center bg-dark border border-secondary">
-                                        <button type="submit" name="restar_ing" value="<?= $i ?>" class="btn text-white fw-bold px-2 py-0 fs-5">-</button>
+                                        <button type="submit" name="restar_ing" value="<?= $i ?>" formaction="index.php?controller=Producto&action=detalle&id=<?= $producto->getId() ?>#ingredientes" class="btn text-white fw-bold px-2 py-0 fs-5">-</button>
                                         <input type="number" name="ingredientes[<?= $i ?>][cantidad]" value="<?= intval($ing['cantidad']) ?>" min="0" max="5" class="text-center border-0 bg-transparent text-white fw-bold" style="width: 35px;" readonly>
-                                        <button type="submit" name="sumar_ing" value="<?= $i ?>" class="btn text-white fw-bold px-2 py-0 fs-5">+</button>
+                                        <button type="submit" name="sumar_ing" value="<?= $i ?>" formaction="index.php?controller=Producto&action=detalle&id=<?= $producto->getId() ?>#ingredientes" class="btn text-white fw-bold px-2 py-0 fs-5">+</button>
                                     </div>
                                 </div>
                             <?php endforeach; ?>

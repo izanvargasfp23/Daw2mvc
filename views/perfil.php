@@ -1,4 +1,4 @@
-<div class="container container-carta my-4">
+<div class="container contenedor-carta my-4">
 
     <!-- cabecera de arriba con el nombre y los puntos VP que tiene -->
     <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary">

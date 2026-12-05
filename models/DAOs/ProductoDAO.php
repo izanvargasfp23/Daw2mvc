@@ -5,7 +5,7 @@ include_once("models/Producto.php");
 
 class ProductoDAO
 {
-    // solo saco los que estan activos y cuya categoria tambien este activa
+    // saco todos los productos activos cuya categoria tambien este activa
     public static function getAll()
     {
         $con = DataBase::connect();
@@ -24,7 +24,7 @@ class ProductoDAO
         return $productos;
     }
 
-    // lo mismo pero filtrando por categoria
+    // saco productos filtrando por categoria
     public static function getByCategoria($categoria_id)
     {
         $con = DataBase::connect();
@@ -44,7 +44,7 @@ class ProductoDAO
         return $productos;
     }
 
-    // Recoger producto por id (solo si tanto el plato como su categoria estan activos)
+    // busco un producto por id (si esta activo)
     public static function getById($id)
     {
         $con = DataBase::connect();
@@ -58,10 +58,13 @@ class ProductoDAO
         $stmt->close();
         $con->close();
 
-        return $producto ?: null;
+        if ($producto) {
+            return $producto;
+        }
+        return null;
     }
 
-    // Guardar producto nuevo
+    // guardar producto nuevo
     public static function store($producto)
     {
         $con = DataBase::connect();
@@ -81,7 +84,7 @@ class ProductoDAO
         $con->close();
     }
 
-    // Borrar producto por id
+    // borrar producto por id
     public static function destroy($id)
     {
         $con = DataBase::connect();

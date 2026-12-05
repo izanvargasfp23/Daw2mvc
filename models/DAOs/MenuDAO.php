@@ -37,7 +37,7 @@ class MenuDAO
                 ];
             }
 
-            // si tiene plato asignado y esta activo en la carta lo guardo en su hueco
+            // si tiene plato asignado y esta activo en la carta lo guardo en su sitio
             if ($fila['tipo_plato'] != null && $fila['plato_activo'] == 1) {
                 $menus[$id]['platos'][$fila['tipo_plato']] = $fila['plato_nombre'];
             }

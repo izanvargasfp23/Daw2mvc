@@ -362,11 +362,16 @@ class AdminDAO
             $del->execute();
             $del->close();
 
-            //GREATESTS evita negativos
-            $up = $con->prepare("UPDATE pedidos SET total = GREATEST(0, total - ?) WHERE id = ?");
+            // resto el subtotal y si baja de 0 lo dejo en 0
+            $up = $con->prepare("UPDATE pedidos SET total = total - ? WHERE id = ?");
             $up->bind_param("di", $linea['subtotal'], $pedidoId);
             $up->execute();
             $up->close();
+
+            $fix = $con->prepare("UPDATE pedidos SET total = 0 WHERE id = ? AND total < 0");
+            $fix->bind_param("i", $pedidoId);
+            $fix->execute();
+            $fix->close();
         }
 
         $con->close();
