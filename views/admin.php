@@ -1,7 +1,18 @@
 <?php
-    $sesionId = isset($_SESSION['usuario_id']) ? $_SESSION['usuario_id'] : '';
-    $sesionNombre = isset($_SESSION['usuario_nombre']) ? $_SESSION['usuario_nombre'] : '';
-    $sesionRol = isset($_SESSION['usuario_rol']) ? $_SESSION['usuario_rol'] : '';
+    $sesionId = '';
+    if (isset($_SESSION['usuario_id'])) {
+        $sesionId = $_SESSION['usuario_id'];
+    }
+
+    $sesionNombre = '';
+    if (isset($_SESSION['usuario_nombre'])) {
+        $sesionNombre = $_SESSION['usuario_nombre'];
+    }
+
+    $sesionRol = '';
+    if (isset($_SESSION['usuario_rol'])) {
+        $sesionRol = $_SESSION['usuario_rol'];
+    }
 ?>
 
 <div class="container my-4 text-white">
@@ -553,7 +564,7 @@
                     <div class="col-md-2">
                         <label class="form-label small text-light mb-1">Rol</label>
                         <select id="usuRol" class="form-select form-select-sm bg-dark text-white border-secondary">
-                            <option value="usuario">usuario</option>
+                            <option value="cliente">cliente</option>
                             <option value="admin">admin</option>
                         </select>
                     </div>

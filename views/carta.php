@@ -3,9 +3,9 @@
     <img src="img/webp/BannerCarta.webp" alt="La Carta" class="banner-carta-img">
 </div>
 
-<div class="container container-carta my-4">
+<div class="container contenedor-carta my-4">
 
-    <!-- BOTÓN VOLVER AL INICIO -->
+    <!-- boton volver -->
     <div class="mb-2">
         <a href="index.php?controller=Home&action=index" class="btn-volver">
             ← VOLVER AL INICIO
@@ -15,15 +15,15 @@
     <!-- ENTRANTES -->
     <h1 class="titulo-seccion">ENTRANTES</h1>
     <div class="row g-4 mb-5">
-        <?php foreach ($productos as$producto): ?>
+        <?php foreach ($productos as $producto): ?>
             <?php if ($producto->getCategoriaId() == 1): ?>
                 <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                     <div class="card h-100 card-producto">
-                        <img src="img/webp/<?= $producto->getImagen() ?>" class="card-img-top" alt="<?= htmlspecialchars($producto->getNombre(), ENT_QUOTES, 'UTF-8') ?>">
+                        <img src="img/webp/<?= $producto->getImagen() ?>" class="card-img-top" alt="<?= $producto->getNombre() ?>">
                         <div class="card-body d-flex flex-column justify-content-between p-3">
                             <div>
-                                <h5 class="card-title text-uppercase fw-bold"><?= htmlspecialchars($producto->getNombre(), ENT_QUOTES, 'UTF-8') ?></h5>
-                                <p class="card-text small"><?= htmlspecialchars($producto->getDescripcion(), ENT_QUOTES, 'UTF-8') ?></p>
+                                <h5 class="card-title text-uppercase fw-bold"><?= $producto->getNombre() ?></h5>
+                                <p class="card-text small"><?= $producto->getDescripcion() ?></p>
                             </div>
                             <div class="mt-3">
                                 <div class="d-flex flex-column align-items-end mb-3 info-precio-vp">
@@ -45,15 +45,15 @@
     <!-- PRIMEROS -->
     <h2 class="titulo-seccion">PRIMEROS</h2>
     <div class="row g-4 mb-5">
-        <?php foreach ($productos as$producto): ?>
+        <?php foreach ($productos as $producto): ?>
             <?php if ($producto->getCategoriaId() == 2): ?>
                 <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                     <div class="card h-100 card-producto">
-                        <img src="img/webp/<?= $producto->getImagen() ?>" class="card-img-top" alt="<?= htmlspecialchars($producto->getNombre(), ENT_QUOTES, 'UTF-8') ?>">
+                        <img src="img/webp/<?= $producto->getImagen() ?>" class="card-img-top" alt="<?= $producto->getNombre() ?>">
                         <div class="card-body d-flex flex-column justify-content-between p-3">
                             <div>
-                                <h5 class="card-title text-uppercase fw-bold"><?= htmlspecialchars($producto->getNombre(), ENT_QUOTES, 'UTF-8') ?></h5>
-                                <p class="card-text small"><?= htmlspecialchars($producto->getDescripcion(), ENT_QUOTES, 'UTF-8') ?></p>
+                                <h5 class="card-title text-uppercase fw-bold"><?= $producto->getNombre() ?></h5>
+                                <p class="card-text small"><?= $producto->getDescripcion() ?></p>
                             </div>
                             <div class="mt-3">
                                 <div class="d-flex flex-column align-items-end mb-3 info-precio-vp">
@@ -75,15 +75,15 @@
     <!-- SEGUNDOS -->
     <h2 class="titulo-seccion">SEGUNDOS</h2>
     <div class="row g-4 mb-5">
-        <?php foreach ($productos as$producto): ?>
+        <?php foreach ($productos as $producto): ?>
             <?php if ($producto->getCategoriaId() == 3): ?>
                 <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                     <div class="card h-100 card-producto">
-                        <img src="img/webp/<?= $producto->getImagen() ?>" class="card-img-top" alt="<?= htmlspecialchars($producto->getNombre(), ENT_QUOTES, 'UTF-8') ?>">
+                        <img src="img/webp/<?= $producto->getImagen() ?>" class="card-img-top" alt="<?= $producto->getNombre() ?>">
                         <div class="card-body d-flex flex-column justify-content-between p-3">
                             <div>
-                                <h5 class="card-title text-uppercase fw-bold"><?= htmlspecialchars($producto->getNombre(), ENT_QUOTES, 'UTF-8') ?></h5>
-                                <p class="card-text small"><?= htmlspecialchars($producto->getDescripcion(), ENT_QUOTES, 'UTF-8') ?></p>
+                                <h5 class="card-title text-uppercase fw-bold"><?= $producto->getNombre() ?></h5>
+                                <p class="card-text small"><?= $producto->getDescripcion() ?></p>
                             </div>
                             <div class="mt-3">
                                 <div class="d-flex flex-column align-items-end mb-3 info-precio-vp">
@@ -105,15 +105,15 @@
     <!-- POSTRES -->
     <h2 class="titulo-seccion">POSTRES</h2>
     <div class="row g-4 mb-5">
-        <?php foreach ($productos as$producto): ?>
+        <?php foreach ($productos as $producto): ?>
             <?php if ($producto->getCategoriaId() == 4): ?>
                 <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                     <div class="card h-100 card-producto">
-                        <img src="img/webp/<?= $producto->getImagen() ?>" class="card-img-top" alt="<?= htmlspecialchars($producto->getNombre(), ENT_QUOTES, 'UTF-8') ?>">
+                        <img src="img/webp/<?= $producto->getImagen() ?>" class="card-img-top" alt="<?= $producto->getNombre() ?>">
                         <div class="card-body d-flex flex-column justify-content-between p-3">
                             <div>
-                                <h5 class="card-title text-uppercase fw-bold"><?= htmlspecialchars($producto->getNombre(), ENT_QUOTES, 'UTF-8') ?></h5>
-                                <p class="card-text small"><?= htmlspecialchars($producto->getDescripcion(), ENT_QUOTES, 'UTF-8') ?></p>
+                                <h5 class="card-title text-uppercase fw-bold"><?= $producto->getNombre() ?></h5>
+                                <p class="card-text small"><?= $producto->getDescripcion() ?></p>
                             </div>
                             <div class="mt-3">
                                 <div class="d-flex flex-column align-items-end mb-3 info-precio-vp">
@@ -123,7 +123,7 @@
                                         <img src="img/svg/Valorant_Point.svg" alt="VP" style="width: 16px; height: 16px;">
                                     </div>
                                 </div>
-                                <a href="index.php?controller=Producto&action=detalle&id=<?= $producto->getId() ?>" class="btn btn-valorant w-100"> AÑADIR AL CARRITO </a>
+                                <a href="index.php?controller=Producto&action=detalle&id=<?= $producto->getId() ?>" class="btn btn-valorant w-100">AÑADIR AL CARRITO</a>
                             </div>
                         </div>
                     </div>

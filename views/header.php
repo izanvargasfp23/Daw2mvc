@@ -1,6 +1,6 @@
 <?php 
 $total_carrito = 0;
-if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['carrito'])) {
+if (session_status() == PHP_SESSION_ACTIVE && isset($_SESSION['carrito'])) {
     foreach ($_SESSION['carrito'] as $item) {
         $total_carrito = $total_carrito + $item['cantidad'];
     }
@@ -10,20 +10,20 @@ if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['carrito'])) {
 <header class="cabecera navbar navbar-expand-lg navbar-dark p-0">
     <div class="container contenedor-cabecera d-flex align-items-center justify-content-between">
         
-        <!-- Logo (Lleva a la Home) -->
+        <!-- logo -->
         <a href="index.php?controller=Home&action=index" class="logo text-decoration-none">
             <img src="img/Logo/LogoVE.svg" alt="Logo Valorant Eats">
         </a>
 
-        <!-- Botón Hamburguesa (Solo se ve en móvil) -->
+        <!-- boton hamburguesa movil -->
         <button class="navbar-toggler border-0 shadow-none p-0 ms-auto me-2" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion" aria-controls="menuNavegacion" aria-expanded="false" aria-label="Toggle navigation">
             <img src="img/svg/Hamburguer.svg" alt="Menú" width="25" height="25">
         </button>
 
-        <!-- Bloque Navegación e Iconos -->
+        <!-- enlaces e iconos -->
         <div class="collapse navbar-collapse menu-navegacion justify-content-between" id="menuNavegacion">
             
-            <!-- Enlaces centrales -->
+            <!-- enlaces centrales -->
             <ul class="navbar-nav mx-auto text-center py-2 py-lg-0">
                 <li class="nav-item mx-lg-3">
                     <a href="index.php?controller=Producto&action=carta" class="nav-link text-white text-uppercase">CARTA</a>
@@ -36,15 +36,15 @@ if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['carrito'])) {
                 </li>
             </ul>
 
-            <!-- Iconos de la derecha -->
+            <!-- iconos derecha -->
             <div class="iconos-cabecera d-flex align-items-center justify-content-center gap-4 pb-3 pb-lg-0">
                 <?php if (isset($_SESSION['usuario_id'])): ?>
-                    <!-- icono avatar + nombre con menu desplegable -->
+                    <!-- usuario logueado -->
                     <div class="dropdown me-2">
                         <a href="#" class="dropdown-toggle text-decoration-none d-inline-flex align-items-center gap-2 text-white" data-bs-toggle="dropdown">
                             <img src="img/svg/avatar.svg" alt="Mi Cuenta" class="icono-header" width="22" height="22">
                             <span class="text-white text-uppercase fw-bold">
-                                <?= htmlspecialchars($_SESSION['usuario_nombre']) ?>
+                                <?= $_SESSION['usuario_nombre'] ?>
                             </span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end mt-2">
@@ -68,7 +68,7 @@ if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['carrito'])) {
                         </ul>
                     </div>
                 <?php else: ?>
-                    <!-- si no has iniciado sesion, el icono lleva al login -->
+                    <!-- sin sesion iniciada -->
                     <a href="index.php?controller=Usuario&action=login" class="text-decoration-none me-2" title="Iniciar sesión">
                         <img src="img/svg/avatar.svg" alt="Mi Cuenta" class="icono-header" width="22" height="22">
                     </a>
@@ -84,5 +84,6 @@ if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['carrito'])) {
                 </a>
             </div>
 
+        </div>
     </div>
 </header>

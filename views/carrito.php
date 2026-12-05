@@ -54,7 +54,7 @@
 
             <div class="row g-5">
                 
-                <!-- COLUMNA IZQUIERDA: LISTA DE PRODUCTOS Y MENÚS -->
+                <!-- columna izquierda: lista de productos y menus -->
                 <div class="col-12 col-lg-7">
 
                     <!-- subtitulo PRODUCTOS encima de la linea negra -->
@@ -80,7 +80,7 @@
                                 }
                             ?>
 
-                            <div class="py-4 d-flex align-items-start gap-4" style="border-bottom: 1px solid #111A23;">
+                            <div id="producto-<?= $i ?>" class="py-4 d-flex align-items-start gap-4" style="border-bottom: 1px solid #111A23;">
                                 
                                 <!-- foto -->
                                 <img src="img/webp/<?= $item['imagen'] ?>" 
@@ -107,7 +107,6 @@
                                         
                                         <span class="d-inline-flex align-items-center gap-1 fw-bold" style="color: #FF424E;">
                                             +<?= $vpItem ?>
-                                            <!-- si pasaste el icono VP a webp cambia la ruta a img/webp/Valorant_Point.webp -->
                                             <img src="img/svg/Valorant_Point.svg" alt="VP" style="width: 15px; height: 15px; filter: invert(1);">
                                         </span>
                                     </div>
@@ -131,20 +130,20 @@
                                     <!-- controles + cantidad - y boton EDITAR -->
                                     <div class="d-flex align-items-center gap-3 mt-2">
                                         <div class="d-inline-flex align-items-center">
-                                            <a href="index.php?controller=Carrito&action=sumar&id=<?= $i ?>" 
+                                            <a href="index.php?controller=Carrito&action=restar&id=<?= $i ?>#producto-<?= $i ?>" 
                                                class="d-inline-flex align-items-center justify-content-center text-white text-decoration-none fw-bold" 
                                                style="width: 26px; height: 26px; background-color: #111A23; font-size: 16px;">
-                                                +
+                                                -
                                             </a>
                                             
                                             <span class="px-3 fw-bold" style="color: #FF424E; font-size: 15px;">
                                                 <?= $item['cantidad'] ?>
                                             </span>
                                             
-                                            <a href="index.php?controller=Carrito&action=restar&id=<?= $i ?>" 
+                                            <a href="index.php?controller=Carrito&action=sumar&id=<?= $i ?>#producto-<?= $i ?>" 
                                                class="d-inline-flex align-items-center justify-content-center text-white text-decoration-none fw-bold" 
                                                style="width: 26px; height: 26px; background-color: #111A23; font-size: 16px;">
-                                                -
+                                                +
                                             </a>
                                         </div>
 
@@ -166,7 +165,7 @@
 
                 </div>
 
-                <!-- COLUMNA DERECHA: RESUMEN -->
+                <!-- columna derecha: resumen -->
                 <div class="col-12 col-lg-5">
                     <div class="p-4" style="background-color: #ECE8E1;">
                         

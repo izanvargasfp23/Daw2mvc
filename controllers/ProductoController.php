@@ -7,42 +7,40 @@ class ProductoController
 {
     public function carta()
     {
-        // 1. Obtener los productos desde el DAO
         $productos = ProductoDAO::getAll();
 
         if (!isset($productos)) {
             $productos = [];
         }
 
-        // 2. Definir la vista interna y llamar a la plantilla principal
         $view = "views/carta.php";
         include_once("views/main.php");
     }
 
-    public function chefs() {
-        // Redirige directamente al ancla #chefs de la página principal
+    public function chefs()
+    {
         header("Location: index.php?controller=Home&action=index#chefs");
         exit();
     }
 
-    public function menus() {
-       require_once 'models/DAOs/MenuDAO.php';
-       $lista_menus = MenuDAO::getAllWithPlatos();
-        
-        // 2. Definir la vista interna y llamar a la plantilla principal
+    public function menus()
+    {
+        include_once("models/DAOs/MenuDAO.php");
+        $lista_menus = MenuDAO::getAllWithPlatos();
+
         $view = "views/menus.php";
         include_once("views/main.php");
     }
 
-    public function detalle() {
-        // Asigna el id si existe, pero si no existe deja el 1 como default 
+    public function detalle()
+    {
+        // asigna el id si existe, si no deja el 1 por defecto
         if (isset($_GET['id'])) {
             $id = $_GET['id'];
         } else {
             $id = 1;
         }
 
-        // Obtenemos el producto, sus ingredientes y alérgenos directamente
         $producto = ProductoDAO::getById($id);
 
         if (!$producto) {
@@ -52,10 +50,14 @@ class ProductoController
         $ingredientes = IngredienteDAO::getByProductoId($id);
         $alergenos = AlergenoDAO::getByProductoId($id);
 
-        // guardamos la cantidad base y el precio_extra de cada ingrediente
+        // guardamos la cantidad base y el precio extra de cada ingrediente
         foreach ($ingredientes as $k => $ing) {
             $ingredientes[$k]['cantidad_base'] = intval($ing['cantidad']);
-            $ingredientes[$k]['precio_extra'] = isset($ing['precio_extra']) ? floatval($ing['precio_extra']) : 0;
+            if (isset($ing['precio_extra'])) {
+                $ingredientes[$k]['precio_extra'] = floatval($ing['precio_extra']);
+            } else {
+                $ingredientes[$k]['precio_extra'] = 0;
+            }
         }
 
         // valores por defecto si vienes de la carta
@@ -73,8 +75,6 @@ class ProductoController
 
         // si hemos pulsado algun boton del formulario (sumar, restar o añadir)
         if ($_POST) {
-            
-            // guardamos lo que ya estaba puesto en el formulario
             if (isset($_POST['cantidad'])) {
                 $cantidadActual = $_POST['cantidad'];
             }
@@ -85,19 +85,19 @@ class ProductoController
                 $ingredientes = $_POST['ingredientes'];
             }
 
-            // si le dio al + del producto
+            // sumar 1 al plato
             if (isset($_POST['sumar_prod'])) {
                 $cantidadActual = $cantidadActual + 1;
             }
 
-            // si le dio al - del producto (que no baje de 1)
+            // restar 1 al plato (minimo 1)
             if (isset($_POST['restar_prod'])) {
                 if ($cantidadActual > 1) {
                     $cantidadActual = $cantidadActual - 1;
                 }
             }
 
-            // si le dio al + de algun ingrediente (tope 5)
+            // sumar 1 a un ingrediente (maximo 5)
             if (isset($_POST['sumar_ing'])) {
                 $pos = $_POST['sumar_ing'];
                 if ($ingredientes[$pos]['cantidad'] < 5) {
@@ -105,7 +105,7 @@ class ProductoController
                 }
             }
 
-            // si le dio al - de algun ingrediente (tope 0)
+            // restar 1 a un ingrediente (minimo 0)
             if (isset($_POST['restar_ing'])) {
                 $pos = $_POST['restar_ing'];
                 if ($ingredientes[$pos]['cantidad'] > 0) {
@@ -114,13 +114,19 @@ class ProductoController
             }
         }
 
-        // calculamos el suplemento por ingredientes extra (solo si supera la cantidad base)
+        // calculamos el suplemento por ingredientes extra
         $suplementoExtras = 0;
         if (!empty($ingredientes)) {
             foreach ($ingredientes as $ing) {
                 $cant = intval($ing['cantidad']);
-                $cantBase = isset($ing['cantidad_base']) ? intval($ing['cantidad_base']) : 1;
-                $precioExtra = isset($ing['precio_extra']) ? floatval($ing['precio_extra']) : 0;
+                $cantBase = 1;
+                if (isset($ing['cantidad_base'])) {
+                    $cantBase = intval($ing['cantidad_base']);
+                }
+                $precioExtra = 0;
+                if (isset($ing['precio_extra'])) {
+                    $precioExtra = floatval($ing['precio_extra']);
+                }
 
                 if ($cant > $cantBase && $precioExtra > 0) {
                     $unidadesExtra = $cant - $cantBase;
@@ -133,21 +139,20 @@ class ProductoController
         $precioUnitario = $precioBase + $suplementoExtras;
         $precioTotal = $precioUnitario * intval($cantidadActual);
 
-        // si le dio al boton rojo de AÑADIR AL CARRITO
+        // si le dio al boton de añadir al carrito
         if ($_POST && isset($_POST['anadir_carrito'])) {
-            
             if (!isset($_SESSION['carrito'])) {
                 $_SESSION['carrito'] = [];
             }
 
-            // si estabamos editando uno que ya estaba en el carrito, lo cambiamos
+            // si estabamos editando uno que ya estaba en el carrito, lo actualizamos
             if ($editIndex != "" && isset($_SESSION['carrito'][$editIndex])) {
                 $_SESSION['carrito'][$editIndex]['cantidad'] = $cantidadActual;
                 $_SESSION['carrito'][$editIndex]['ingredientes'] = $ingredientes;
                 $_SESSION['carrito'][$editIndex]['precio'] = $precioUnitario;
                 $_SESSION['carrito'][$editIndex]['precio_base'] = $precioBase;
             } else {
-                // si es nuevo, miramos si ya existe uno igual para sumar cantidad
+                // miramos si ya existe uno igual para sumar cantidad
                 $yaEstaba = false;
                 foreach ($_SESSION['carrito'] as $i => $item) {
                     if ($item['tipo'] == 'producto' && $item['id'] == $id && $item['ingredientes'] == $ingredientes) {
@@ -156,7 +161,7 @@ class ProductoController
                     }
                 }
 
-                // si no estaba, lo metemos nuevo al final del carrito
+                // si no estaba, lo metemos nuevo
                 if ($yaEstaba == false) {
                     $_SESSION['carrito'][] = [
                         'tipo' => 'producto',
@@ -173,17 +178,15 @@ class ProductoController
                 }
             }
 
-            // sincronizamos el carrito si el usuario esta logueado
+            // guardamos el carrito en la cuenta si esta logueado
             if (isset($_SESSION['usuario_email'])) {
                 $_SESSION['carritos_usuarios'][$_SESSION['usuario_email']] = $_SESSION['carrito'];
             }
 
-            // nos vamos al carrito
             header("Location: index.php?controller=Carrito&action=index");
             exit();
         }
 
-        // enseñamos la vista de detalle
         $view = "views/detalle.php";
         include_once("views/main.php");
     }
