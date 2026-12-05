@@ -30,7 +30,7 @@ Esta es mi aplicación web para el proyecto de 2º de DAW. Es un restaurante de 
 - `views/` — Las pantallas HTML/PHP que ve el usuario.
 - `index.php` — El archivo principal por donde pasa toda la web.
 
-## Cómo acceder al codigo en servidor
+## Cómo acceder a la web por servidor
 https://valoranteats.freehosting.dev/ 
 
 ## Cómo descargarlo y probarlo en tu ordenador
